@@ -1,0 +1,302 @@
+{
+  "name": "solo-0081-mirror-corridor",
+  "project_shape": "frontend",
+  "workflows": [
+    {
+      "id": "orbit",
+      "name": "环视相机",
+      "entry": "viewer/app.js",
+      "steps": [
+        "环视相机",
+        "环绕角与高度改变观察基"
+      ],
+      "success": "环绕角与高度改变观察基",
+      "failure": "相机垂直视场限制 25–100 度",
+      "verification": "npm run demo -- orbit",
+      "module_ids": [
+        "orbit",
+        "camera",
+        "basis",
+        "vector"
+      ]
+    },
+    {
+      "id": "perspective",
+      "name": "透视视线",
+      "entry": "viewer/app.js",
+      "steps": [
+        "透视视线",
+        "画幅宽高比与像素中心共同决定方向"
+      ],
+      "success": "画幅宽高比与像素中心共同决定方向",
+      "failure": "左右像素必须沿相机屏幕轴分离",
+      "verification": "npm run demo -- perspective",
+      "module_ids": [
+        "perspective",
+        "camera",
+        "basis",
+        "vector"
+      ]
+    },
+    {
+      "id": "nearest",
+      "name": "选取视面",
+      "entry": "viewer/app.js",
+      "steps": [
+        "选取视面",
+        "先绘制有最近正交距的物体"
+      ],
+      "success": "先绘制有最近正交距的物体",
+      "failure": "背面镜和出界矩形不接管光线",
+      "verification": "npm run demo -- nearest",
+      "module_ids": [
+        "nearest",
+        "hit-sphere",
+        "hit-rectangle",
+        "trace"
+      ]
+    },
+    {
+      "id": "boundary",
+      "name": "判断镜缘",
+      "entry": "viewer/app.js",
+      "steps": [
+        "判断镜缘",
+        "有界镜面仅接收片内坐标"
+      ],
+      "success": "有界镜面仅接收片内坐标",
+      "failure": "镜背不得产生反射路径",
+      "verification": "npm run demo -- boundary",
+      "module_ids": [
+        "hit-rectangle",
+        "rectangle",
+        "basis",
+        "ray"
+      ]
+    },
+    {
+      "id": "reflection",
+      "name": "一次反射",
+      "entry": "viewer/app.js",
+      "steps": [
+        "一次反射",
+        "命中镜面后新光线继续查找表面"
+      ],
+      "success": "命中镜面后新光线继续查找表面",
+      "failure": "略移出射起点并防止同片自命中",
+      "verification": "npm run demo -- reflection",
+      "module_ids": [
+        "reflect",
+        "trace",
+        "nearest",
+        "throughput"
+      ]
+    },
+    {
+      "id": "recursive",
+      "name": "多次反射",
+      "entry": "viewer/app.js",
+      "steps": [
+        "多次反射",
+        "镜片依命中顺序累计衰减与偏色"
+      ],
+      "success": "镜片依命中顺序累计衰减与偏色",
+      "failure": "再遇镜片时不能超过反射预算",
+      "verification": "npm run demo -- recursive",
+      "module_ids": [
+        "trace",
+        "reflect",
+        "nearest",
+        "throughput"
+      ]
+    },
+    {
+      "id": "shading",
+      "name": "漫射明暗",
+      "entry": "viewer/app.js",
+      "steps": [
+        "漫射明暗",
+        "同一表面的法线和光遮挡决定明暗"
+      ],
+      "success": "同一表面的法线和光遮挡决定明暗",
+      "failure": "阻挡物须位于着色点和灯之间",
+      "verification": "npm run demo -- shading",
+      "module_ids": [
+        "shade",
+        "shadow",
+        "surface",
+        "vector"
+      ]
+    },
+    {
+      "id": "raster",
+      "name": "栅格预览",
+      "entry": "viewer/app.js",
+      "steps": [
+        "栅格预览",
+        "生成与画幅对应的 RGBA 和终点统计"
+      ],
+      "success": "生成与画幅对应的 RGBA 和终点统计",
+      "failure": "颜色在线性计算完成后转显示值",
+      "verification": "npm run demo -- raster",
+      "module_ids": [
+        "render",
+        "perspective",
+        "trace",
+        "color"
+      ]
+    },
+    {
+      "id": "pixel",
+      "name": "追查像素",
+      "entry": "viewer/app.js",
+      "steps": [
+        "追查像素",
+        "点选可复算渲染时的 RGB 和路径"
+      ],
+      "success": "点选可复算渲染时的 RGB 和路径",
+      "failure": "点选超出有效画幅时拒绝",
+      "verification": "npm run demo -- pixel",
+      "module_ids": [
+        "inspect",
+        "render",
+        "trace",
+        "evidence"
+      ]
+    },
+    {
+      "id": "limit",
+      "name": "预算对比",
+      "entry": "viewer/app.js",
+      "steps": [
+        "预算对比",
+        "零反射与深层反射的终止计数不同"
+      ],
+      "success": "零反射与深层反射的终止计数不同",
+      "failure": "达到上限显示镜色，只有背景路径用天空色",
+      "verification": "npm run demo -- limit",
+      "module_ids": [
+        "trace",
+        "render",
+        "throughput",
+        "color"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "basis",
+      "path": "optics/basis.js"
+    },
+    {
+      "id": "camera",
+      "path": "optics/camera.js"
+    },
+    {
+      "id": "color",
+      "path": "optics/color.js"
+    },
+    {
+      "id": "demo",
+      "path": "optics/demo.js"
+    },
+    {
+      "id": "evidence",
+      "path": "optics/evidence.js"
+    },
+    {
+      "id": "hit-rectangle",
+      "path": "optics/hit-rectangle.js"
+    },
+    {
+      "id": "hit-sphere",
+      "path": "optics/hit-sphere.js"
+    },
+    {
+      "id": "inspect",
+      "path": "optics/inspect.js"
+    },
+    {
+      "id": "material",
+      "path": "optics/material.js"
+    },
+    {
+      "id": "nearest",
+      "path": "optics/nearest.js"
+    },
+    {
+      "id": "orbit",
+      "path": "optics/orbit.js"
+    },
+    {
+      "id": "perspective",
+      "path": "optics/perspective.js"
+    },
+    {
+      "id": "ray",
+      "path": "optics/ray.js"
+    },
+    {
+      "id": "rectangle",
+      "path": "optics/rectangle.js"
+    },
+    {
+      "id": "reflect",
+      "path": "optics/reflect.js"
+    },
+    {
+      "id": "render",
+      "path": "optics/render.js"
+    },
+    {
+      "id": "scene",
+      "path": "optics/scene.js"
+    },
+    {
+      "id": "shade",
+      "path": "optics/shade.js"
+    },
+    {
+      "id": "shadow",
+      "path": "optics/shadow.js"
+    },
+    {
+      "id": "sphere",
+      "path": "optics/sphere.js"
+    },
+    {
+      "id": "surface",
+      "path": "optics/surface.js"
+    },
+    {
+      "id": "throughput",
+      "path": "optics/throughput.js"
+    },
+    {
+      "id": "trace",
+      "path": "optics/trace.js"
+    },
+    {
+      "id": "validate",
+      "path": "optics/validate.js"
+    },
+    {
+      "id": "vector",
+      "path": "optics/vector.js"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "orbit",
+      "perspective",
+      "nearest",
+      "boundary",
+      "reflection",
+      "recursive",
+      "shading",
+      "raster",
+      "pixel",
+      "limit"
+    ]
+  }
+}

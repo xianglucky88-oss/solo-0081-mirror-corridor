@@ -1,0 +1,51 @@
+{
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "orbit",
+      "command": "npm run demo -- orbit"
+    },
+    {
+      "workflow_id": "perspective",
+      "command": "npm run demo -- perspective"
+    },
+    {
+      "workflow_id": "nearest",
+      "command": "npm run demo -- nearest"
+    },
+    {
+      "workflow_id": "boundary",
+      "command": "npm run demo -- boundary"
+    },
+    {
+      "workflow_id": "reflection",
+      "command": "npm run demo -- reflection"
+    },
+    {
+      "workflow_id": "recursive",
+      "command": "npm run demo -- recursive"
+    },
+    {
+      "workflow_id": "shading",
+      "command": "npm run demo -- shading"
+    },
+    {
+      "workflow_id": "raster",
+      "command": "npm run demo -- raster"
+    },
+    {
+      "workflow_id": "pixel",
+      "command": "npm run demo -- pixel"
+    },
+    {
+      "workflow_id": "limit",
+      "command": "npm run demo -- limit"
+    }
+  ]
+}

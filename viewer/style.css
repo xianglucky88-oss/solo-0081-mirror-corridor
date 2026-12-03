@@ -1,0 +1,15 @@
+body { margin: 0; background: #151321; color: #eeeafa; font: 16px system-ui; }
+main { max-width: 1140px; margin: auto; padding: 22px; }
+header { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+h1 { margin-right: auto; font-weight: 600; }
+.desk { display: grid; grid-template-columns: 2.5fr minmax(240px, 1fr); gap: 18px; }
+figure { margin: 0; }
+canvas { display: block; width: 100%; background: #2a263d; image-rendering: pixelated; cursor: crosshair; }
+figcaption { margin-top: .5em; color: #c0b1db; }
+section { padding: 18px; border: 1px solid #5c5278; background: #252135; }
+form { display: grid; gap: 12px; margin-bottom: 14px; }
+form label { display: flex; justify-content: space-between; align-items: center; }
+input { accent-color: #b594fb; }
+button { background: #54417f; color: white; border: 1px solid #8a75b7; padding: .45em; border-radius: 4px; cursor: pointer; }
+#error { color: #ffaeba; }
+@media(max-width: 720px) { .desk { grid-template-columns: 1fr; } }
