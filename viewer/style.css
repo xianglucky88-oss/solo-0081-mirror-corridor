@@ -9,7 +9,10 @@ figcaption { margin-top: .5em; color: #c0b1db; }
 section { padding: 18px; border: 1px solid #5c5278; background: #252135; }
 form { display: grid; gap: 12px; margin-bottom: 14px; }
 form label { display: flex; justify-content: space-between; align-items: center; }
+#quota { display: grid; gap: 10px; margin-bottom: 14px; padding: 10px; border: 1px dashed #5c5278; border-radius: 4px; }
+#quota label { display: flex; justify-content: space-between; align-items: center; }
 input { accent-color: #b594fb; }
 button { background: #54417f; color: white; border: 1px solid #8a75b7; padding: .45em; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
 #error { color: #ffaeba; }
 @media(max-width: 720px) { .desk { grid-template-columns: 1fr; } }

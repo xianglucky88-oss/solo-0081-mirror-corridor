@@ -6,6 +6,7 @@ import { trace } from '../optics/trace.js';
 import { render } from '../optics/render.js';
 import { inspect } from '../optics/inspect.js';
 import { hitRectangle } from '../optics/hit-rectangle.js';
+import { createQuotaRender } from '../optics/quota.js';
 const scene = createScene(studio), camera = orbit(12, 1.2, 47);
 const frame = depth => render(scene, camera, 96, 60, depth);
 const scan = depth => {
@@ -26,5 +27,17 @@ export const scenarios = {
   shading() { return trace(scene, pixelRay(camera, 48, 49, 96, 60), 4, true); },
   raster() { const image = frame(4); return { counts: image.counts, bytes: image.pixels.length }; },
   pixel() { const image = frame(4); const point = inspect(scene, camera, image, 48, 30); return { point, rgba: [...image.pixels.slice((30 * 96 + 48) * 4, (30 * 96 + 48) * 4 + 4)] }; },
-  limit() { return { off: frame(0).counts, on: frame(5).counts }; }
+  limit() { return { off: frame(0).counts, on: frame(5).counts }; },
+  quota() {
+    const normal = frame(4);
+    const session = createQuotaRender(scene, camera, 96, 60, 4);
+    let batches = 0;
+    while (!session.complete) { session.runBatch(7); batches++; }
+    const samePixels = normal.pixels.every((value, i) => value === session.pixels[i]);
+    const sameCounts = JSON.stringify(normal.counts) === JSON.stringify(session.counts);
+    const point = session.pixelInfo(48, 30);
+    const direct = inspect(scene, camera, normal, 48, 30);
+    const samePath = JSON.stringify(point.path) === JSON.stringify(direct.path) && JSON.stringify(point.rgb) === JSON.stringify(direct.rgb) && point.end === direct.end;
+    return { batches, spent: session.spent, samePixels, sameCounts, samePath, counts: session.counts };
+  }
 };

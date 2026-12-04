@@ -181,12 +181,35 @@
         "throughput",
         "color"
       ]
+    },
+    {
+      "id": "quota",
+      "name": "限额批次",
+      "entry": "viewer/app.js",
+      "steps": [
+        "限额批次",
+        "每批限定实际求交次数，逐批推进且可中途停续"
+      ],
+      "success": "分批结果与普通预览逐像素一致",
+      "failure": "包围范围粗筛不计入，未结算像素不计入完成统计",
+      "verification": "npm run demo -- quota",
+      "module_ids": [
+        "quota",
+        "bounds",
+        "trace",
+        "render",
+        "inspect"
+      ]
     }
   ],
   "modules": [
     {
       "id": "basis",
       "path": "optics/basis.js"
+    },
+    {
+      "id": "bounds",
+      "path": "optics/bounds.js"
     },
     {
       "id": "camera",
@@ -231,6 +254,10 @@
     {
       "id": "perspective",
       "path": "optics/perspective.js"
+    },
+    {
+      "id": "quota",
+      "path": "optics/quota.js"
     },
     {
       "id": "ray",
@@ -296,7 +323,8 @@
       "shading",
       "raster",
       "pixel",
-      "limit"
+      "limit",
+      "quota"
     ]
   }
 }
