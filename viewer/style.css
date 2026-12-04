@@ -13,3 +13,11 @@ input { accent-color: #b594fb; }
 button { background: #54417f; color: white; border: 1px solid #8a75b7; padding: .45em; border-radius: 4px; cursor: pointer; }
 #error { color: #ffaeba; }
 @media(max-width: 720px) { .desk { grid-template-columns: 1fr; } }
+#path .linear { color: #b9e8c9; font-variant-numeric: tabular-nums; }
+#path .contribution { color: #ffd9a8; font-variant-numeric: tabular-nums; }
+#path details { margin-top: 8px; }
+#path summary { cursor: pointer; color: #cdbff0; }
+#path table { border-collapse: collapse; width: 100%; margin-top: 6px; font-size: 12px; }
+#path th, #path td { border: 1px solid #4a3f66; padding: 2px 5px; text-align: left; font-variant-numeric: tabular-nums; }
+#path tr.selected-route { background: #4a3a78; }
+#path ol li { margin-bottom: 4px; }

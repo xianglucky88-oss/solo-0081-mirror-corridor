@@ -181,6 +181,30 @@
         "throughput",
         "color"
       ]
+    },
+    {
+      "id": "roughness",
+      "name": "雾面粗糙与路径对账",
+      "entry": "optics/rough.js",
+      "steps": [
+        "矩形镜可选 roughness 0–1，越界为无效场景，0/缺省保持光面",
+        "按角域线性份额展开粗糙反射：中心两成锥内≥一半，外环四方位±15°各≥5%且对侧相等",
+        "连过粗糙镜按真实来光与朝向续反射，份额守恒并扣除镜背/镜面无效方向与镀层损失",
+        "校准挡片核对中心与四方位，双面对向镜加局部黑挡片对账画面损失与点查，斜路擦缘并调低反射次数核对去向"
+      ],
+      "success": "npm run verify 全部断言通过",
+      "failure": "角域份额不满足约束、损失与点查账本不一致或重复渲染不一致",
+      "verification": "npm run verify",
+      "module_ids": [
+        "rough",
+        "evaluate",
+        "calibration",
+        "render",
+        "inspect",
+        "trace",
+        "throughput",
+        "hit-rectangle"
+      ]
     }
   ],
   "modules": [
@@ -283,6 +307,18 @@
     {
       "id": "vector",
       "path": "optics/vector.js"
+    },
+    {
+      "id": "rough",
+      "path": "optics/rough.js"
+    },
+    {
+      "id": "evaluate",
+      "path": "optics/evaluate.js"
+    },
+    {
+      "id": "calibration",
+      "path": "optics/calibration.js"
     }
   ],
   "complexity": {

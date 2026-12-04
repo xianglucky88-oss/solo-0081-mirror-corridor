@@ -1,4 +1,4 @@
-import { trace } from './trace.js';
+import { evaluate } from './evaluate.js';
 import { pixelRay } from './perspective.js';
 import { toDisplay } from './color.js';
 export function render(scene, camera, width, height, depth) {
@@ -6,10 +6,10 @@ export function render(scene, camera, width, height, depth) {
   const pixels = new Uint8ClampedArray(width * height * 4);
   const counts = { sky: 0, surface: 0, limit: 0, reflected: 0 };
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    const { color, end, bounce } = trace(scene, pixelRay(camera, x, y, width, height), depth);
-    pixels.set([...color.map(toDisplay), 255], (y * width + x) * 4);
-    counts[end]++;
-    if (bounce) counts.reflected++;
+    const result = evaluate(scene, pixelRay(camera, x, y, width, height), depth);
+    pixels.set([...result.color.map(toDisplay), 255], (y * width + x) * 4);
+    counts[result.end]++;
+    if (result.bounce) counts.reflected++;
   }
   return { width, height, pixels, counts, depth };
 }

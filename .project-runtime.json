@@ -46,6 +46,22 @@
     {
       "workflow_id": "limit",
       "command": "npm run demo -- limit"
+    },
+    {
+      "workflow_id": "roughness",
+      "command": "npm run verify"
+    },
+    {
+      "workflow_id": "rough-calibration",
+      "command": "npm run demo -- roughCalibration"
+    },
+    {
+      "workflow_id": "rough-pair",
+      "command": "npm run demo -- roughPair"
+    },
+    {
+      "workflow_id": "rough-edge",
+      "command": "npm run demo -- roughEdge"
     }
   ]
 }
