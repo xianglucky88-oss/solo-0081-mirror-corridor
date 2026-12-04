@@ -181,9 +181,37 @@
         "throughput",
         "color"
       ]
+    },
+    {
+      "id": "aperture-lock",
+      "name": "有限孔径与镜路锁焦",
+      "entry": "viewer/app.js",
+      "steps": [
+        "在平板上选对焦点并给出有序镜路",
+        "孔径中心视线顺次穿过有限镜片正面到达该点且虚像在相机前方才锁焦",
+        "孔径光线汇向针孔射线在焦平面的交点，线性平均后显示",
+        "点查六项与孔径真值误差不超过 0.05，并可追查指定孔径点光路",
+        "挡板与镜缘覆盖变化、失焦重判、零孔径沿用针孔"
+      ],
+      "success": "两面不共面镜与窄挡板/镜缘形成同一像素的三部分覆盖，点查与成图随覆盖变化；挪镜后报失焦；孔径为 0 与针孔预览一致",
+      "failure": "中央视线不能顺次到达对焦点或虚像在相机后方时仍判锁焦，或六项误差超过 0.05",
+      "verification": "npm run verify",
+      "module_ids": [
+        "aperture",
+        "focus",
+        "focus-scene",
+        "trace",
+        "perspective",
+        "color",
+        "inspect"
+      ]
     }
   ],
   "modules": [
+    {
+      "id": "aperture",
+      "path": "optics/aperture.js"
+    },
     {
       "id": "basis",
       "path": "optics/basis.js"
@@ -203,6 +231,14 @@
     {
       "id": "evidence",
       "path": "optics/evidence.js"
+    },
+    {
+      "id": "focus",
+      "path": "optics/focus.js"
+    },
+    {
+      "id": "focus-scene",
+      "path": "optics/focus-scene.js"
     },
     {
       "id": "hit-rectangle",

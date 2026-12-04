@@ -1,4 +1,26 @@
 <!doctype html><html lang="zh-CN"><head><base href="/viewer/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>镜廊光线台</title><link rel="stylesheet" href="style.css"></head><body><main>
-<header><h1>镜廊光线台</h1><label>导入场景 <input id="import" type="file" accept=".json,application/json"></label><button id="restore">复原样景</button></header>
-<div class="desk"><figure><canvas id="frame" aria-label="镜廊渲染预览"></canvas><figcaption id="summary"></figcaption></figure><section>
-<form id="camera" onsubmit="return false"><label>环绕角<input name="azimuth" type="range" min="-65" max="65" step="1" value="12"></label><label>机位高度<input name="elevation" type="range" min="0" max="4" step=".1" value="1.2"></label><label>透视视场<input name="fov" type="range" min="25" max="100" value="47"></label><label>反射次数 <input name="depth" type="number" min="0" max="8" step="1" value="4" required></label></form><button id="center">检查中心像素</button> <button id="export">下载 PNG</button><div id="path" aria-live="polite"></div><p id="error" role="status"></p></section></div></main><script type="module" src="app.js"></script></body></html>
+<header><h1>镜廊光线台</h1><label>导入场景 <input id="import" type="file" accept=".json,application/json"></label><button id="restore">复原样景</button><button id="load-gallery">载入锁焦样景</button></header>
+<div class="desk"><figure><canvas id="frame" aria-label="镜廊渲染预览"></canvas><figcaption id="summary"></figcaption><p class="hint">点选画面查看像素光线；开启“点选对焦点”后点击平板上的展牌影像即可锁焦。绿色环为锁焦中央视线投影。</p></figure><section>
+<form id="camera" onsubmit="return false"><label>环绕角<input name="azimuth" type="range" min="-65" max="65" step="1" value="12"></label><label>机位高度<input name="elevation" type="range" min="0" max="4" step=".1" value="1.2"></label><label>透视视场<input name="fov" type="range" min="25" max="100" value="47"></label><label>反射次数 <input name="depth" type="number" min="0" max="8" step="1" value="4" required></label></form><div class="button-row"><button id="center">检查中心像素</button> <button id="export">下载 PNG</button></div>
+<fieldset id="aperture-panel" class="ap-panel"><legend>有限孔径相机 · 镜路锁焦</legend>
+<label class="ap-slider">孔径边长（0 = 原针孔预览）<span class="ap-slider-line"><input id="aperture-size" type="range" min="0" max="2" step="0.01" value="0"><output id="aperture-value">0.00</output></span></label>
+<div class="button-row"><button id="pick-focus" type="button" aria-pressed="false">点选平板对焦点</button></div>
+<p id="focus-target" class="focus-target" data-has="false">未选择对焦点：可点画布中的平板影像，或从下方选择平板中心。</p>
+<div class="target-row"><label>对焦平板<select id="panel-select"></select></label><button id="panel-set" type="button">用平板中心设点</button></div>
+<div class="path-editor">
+<div class="path-editor-head"><label>有序镜路（眼点 → 对焦点；空 = 直看）</label><div class="button-row"><select id="mirror-select" aria-label="选择镜片"></select><button id="mirror-add" type="button">加入</button></div></div>
+<ol id="mirror-path" class="mirror-path"></ol>
+<button id="mirror-clear" type="button" class="ghost">清空镜路（空镜路 = 直看）</button>
+</div>
+<p id="lock-status" class="lock-status" data-locked="false">未锁焦：请选择对焦点与镜路。</p>
+</fieldset>
+<div id="aperture-query" class="ap-query" hidden>
+<h2 id="aq-title">孔径点查</h2>
+<p id="aq-linear" class="aq-linear"></p>
+<div id="aq-fractions" class="frac-list"></div>
+<div class="map-wrap"><canvas id="ap-map" width="96" height="96" aria-label="所选像素的孔径结局覆盖图"></canvas><p class="map-legend">孔径覆盖图：绿=指定镜路到对焦板，蓝=背景，橙=其余结局；红圈为追查点。</p></div>
+<div class="ap-point"><label>孔径横向 s<input id="ap-s" type="number" min="0" max="1" step="0.01" value="0.5"></label><label>孔径纵向 t<input id="ap-t" type="number" min="0" max="1" step="0.01" value="0.5"></label><button id="ap-trace" type="button">追查该孔径点光路</button></div>
+<div id="ap-path" aria-live="polite"></div>
+</div>
+<div id="path" aria-live="polite"></div>
+<p id="error" role="status"></p></section></div></main><script type="module" src="app.js"></script></body></html>

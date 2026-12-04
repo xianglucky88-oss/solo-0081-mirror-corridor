@@ -46,6 +46,14 @@
     {
       "workflow_id": "limit",
       "command": "npm run demo -- limit"
+    },
+    {
+      "workflow_id": "aperture",
+      "command": "npm run demo -- aperture"
+    },
+    {
+      "workflow_id": "aperture-verify",
+      "command": "npm run verify"
     }
   ]
 }
