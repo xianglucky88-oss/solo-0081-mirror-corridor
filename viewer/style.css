@@ -12,4 +12,8 @@ form label { display: flex; justify-content: space-between; align-items: center;
 input { accent-color: #b594fb; }
 button { background: #54417f; color: white; border: 1px solid #8a75b7; padding: .45em; border-radius: 4px; cursor: pointer; }
 #error { color: #ffaeba; }
+.light-chain { margin-top: .6em; padding: .6em .8em; border-left: 3px solid #b594fb; background: #1d1930; border-radius: 4px; }
+.light-chain p { margin: .25em 0; font-size: .86em; line-height: 1.45; }
+.light-chain .chain-title { color: #d9c8ff; font-weight: 600; }
+.light-chain .chain-base { color: #a99cc9; }
 @media(max-width: 720px) { .desk { grid-template-columns: 1fr; } }

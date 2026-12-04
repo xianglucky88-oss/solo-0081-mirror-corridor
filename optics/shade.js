@@ -1,8 +1,11 @@
-import { dot, scale } from './vector.js';
+import { scale } from './vector.js';
 import { diffuseColor } from './surface.js';
-import { lightDirection } from './shadow.js';
+import { directLight, AMBIENT, DIRECT_STRENGTH } from './shadow.js';
+// 返回漫反射线性颜色；颜色数组上附带 direct 灯段核对证据（点查/成图共用同一计算）。
 export function shade(hit, scene) {
-  const lit = lightDirection(hit, scene);
-  const illumination = 0.2 + (lit ? 0.8 * Math.max(0, dot(hit.normal, lit)) : 0);
-  return scale(diffuseColor(hit), illumination);
+  const direct = directLight(hit, scene);
+  const illumination = AMBIENT + DIRECT_STRENGTH * direct.ndotl * direct.transmission;
+  const color = scale(diffuseColor(hit), illumination);
+  color.direct = direct;
+  return color;
 }

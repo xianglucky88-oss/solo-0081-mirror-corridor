@@ -6,6 +6,7 @@ import { trace } from '../optics/trace.js';
 import { render } from '../optics/render.js';
 import { inspect } from '../optics/inspect.js';
 import { hitRectangle } from '../optics/hit-rectangle.js';
+import { baseSceneInput, stackedSceneInput, movedSceneInput, panelProbe, mirrorBackProbe, renderScene } from './backcoat.js';
 const scene = createScene(studio), camera = orbit(12, 1.2, 47);
 const frame = depth => render(scene, camera, 96, 60, depth);
 const scan = depth => {
@@ -26,5 +27,23 @@ export const scenarios = {
   shading() { return trace(scene, pixelRay(camera, 48, 49, 96, 60), 4, true); },
   raster() { const image = frame(4); return { counts: image.counts, bytes: image.pixels.length }; },
   pixel() { const image = frame(4); const point = inspect(scene, camera, image, 48, 30); return { point, rgba: [...image.pixels.slice((30 * 96 + 48) * 4, (30 * 96 + 48) * 4 + 4)] }; },
-  limit() { return { off: frame(0).counts, on: frame(5).counts }; }
+  limit() { return { off: frame(0).counts, on: frame(5).counts }; },
+  backcoat() {
+    const brief = result => ({
+      end: result.end,
+      chain: result.direct?.chain.map(e => ({ id: e.id, face: e.face, transmission: e.transmission, action: e.action })) ?? [],
+      totalTransmission: result.direct?.transmission ?? 1,
+      color: result.color
+    });
+    const base = panelProbe(baseSceneInput(), 4);
+    const stacked = panelProbe(stackedSceneInput(), 4);
+    const moved = panelProbe(movedSceneInput(), 4);
+    const back0 = mirrorBackProbe(baseSceneInput(), 0);
+    return {
+      basePicture: { ...brief(base.result), mirrorBackAtDepth0: { end: back0.result.end, face: back0.result.face, color: back0.result.color } },
+      stacked: brief(stacked.result),
+      movedBehindLight: brief(moved.result),
+      frameCounts: renderScene(baseSceneInput(), 4).counts
+    };
+  }
 };

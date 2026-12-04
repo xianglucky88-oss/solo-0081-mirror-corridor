@@ -1,0 +1,524 @@
+{
+  "generatedAt": "2026-12-04T22:42:05.376Z",
+  "width": 480,
+  "height": 300,
+  "fov": 76,
+  "camera": {
+    "position": [
+      -4.6,
+      1.05,
+      1.35
+    ],
+    "target": [
+      -1.35,
+      0.15,
+      -0.17
+    ]
+  },
+  "checks": [
+    {
+      "name": "展牌射线终点为漫反射表面",
+      "ok": true,
+      "detail": "surface"
+    },
+    {
+      "name": "灯段链只有 M1 且按从灯侧认定为正面入射",
+      "ok": true,
+      "detail": [
+        {
+          "id": "背镜A",
+          "face": "front",
+          "transmission": 0.5,
+          "action": "attenuate"
+        }
+      ]
+    },
+    {
+      "name": "正面透光比例取 0.5（未取背面的 0.3）",
+      "ok": true,
+      "detail": {
+        "total": 0.5
+      }
+    },
+    {
+      "name": "灯段未被遮断",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "展牌线性色 = 底色 ×（环境 0.2 + 0.8·N·L·合计透光）",
+      "ok": true,
+      "detail": {
+        "actual": [
+          0.369904,
+          0.326892,
+          0.24947
+        ],
+        "expected": [
+          0.369904,
+          0.326892,
+          0.24947
+        ],
+        "ndotl": 0.575302
+      }
+    },
+    {
+      "name": "深度 0 时从背面命中 M1 走到上限余色",
+      "ok": true,
+      "detail": "limit"
+    },
+    {
+      "name": "该次观察命中面识别为背面",
+      "ok": true,
+      "detail": {
+        "face": "back"
+      }
+    },
+    {
+      "name": "背面余色仍为同色 ×0.16",
+      "ok": true,
+      "detail": {
+        "rgb": [
+          108,
+          110,
+          111
+        ]
+      }
+    },
+    {
+      "name": "关键对照：相机碰到背面，灯段采用正面比例（侧别可相反）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "基础画面已写出 PNG（depth4/depth0）",
+      "ok": true,
+      "detail": "480x300"
+    },
+    {
+      "name": "画面中找到经 M1 减光的展牌像素",
+      "ok": true,
+      "detail": {
+        "x": 176,
+        "y": 146
+      }
+    },
+    {
+      "name": "点查 RGB 与成图像素逐通道一致",
+      "ok": true,
+      "detail": {
+        "inspect": [
+          168,
+          159,
+          140
+        ],
+        "frame": [
+          168,
+          159,
+          140
+        ]
+      }
+    },
+    {
+      "name": "点查携带同一灯段链与合计透光",
+      "ok": true,
+      "detail": [
+        {
+          "id": "背镜A",
+          "face": "front",
+          "transmission": 0.5,
+          "action": "attenuate"
+        }
+      ]
+    },
+    {
+      "name": "depth0 画面中找到 M1 背面余色像素",
+      "ok": true,
+      "detail": {
+        "x": 366,
+        "y": 58
+      }
+    },
+    {
+      "name": "镜背像素：点查=成图=余色显示值",
+      "ok": true,
+      "detail": {
+        "point": [
+          108,
+          110,
+          111
+        ],
+        "frame": [
+          108,
+          110,
+          111
+        ],
+        "residual": [
+          108,
+          110,
+          111
+        ],
+        "face": "back"
+      }
+    },
+    {
+      "name": "不透光正面对照：展牌像素的灯段被 M1 遮断",
+      "ok": true,
+      "detail": {
+        "x": 176,
+        "y": 146
+      }
+    },
+    {
+      "name": "不透光时展牌亮度=底色×环境底亮 0.2（与透光 0.5 的画面明显不同）",
+      "ok": true,
+      "detail": {
+        "opaque": [
+          115,
+          109,
+          96
+        ],
+        "ambientOnly": [
+          115,
+          109,
+          96
+        ],
+        "transmission": 0
+      }
+    },
+    {
+      "name": "有效减光链恰好是不同距离的 M1、M2（M3 同距被优先者取代）",
+      "ok": true,
+      "detail": [
+        {
+          "id": "背镜A",
+          "face": "front",
+          "transmission": 0.5,
+          "action": "attenuate"
+        },
+        {
+          "id": "叠镀B",
+          "face": "front",
+          "transmission": 0.6,
+          "action": "attenuate"
+        }
+      ]
+    },
+    {
+      "name": "两片均按灯侧正面取比例 0.5 与 0.6",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "不同距离两片共同减光：合计 0.5×0.6=0.30",
+      "ok": true,
+      "detail": {
+        "total": 0.3
+      }
+    },
+    {
+      "name": "同距且排序较后的 M3 不进入灯段链",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "M1 与 M3 在灯段射线上距离完全相同",
+      "ok": true,
+      "detail": {
+        "tM1": 2.908057552068053,
+        "tM3": 2.908057552068053
+      }
+    },
+    {
+      "name": "同距层中 M1 的对象顺序早于 M3（原顺序优先）",
+      "ok": true,
+      "detail": {
+        "iM1": 0,
+        "iM3": 3
+      }
+    },
+    {
+      "name": "M2 位于更远处且仍在灯段内",
+      "ok": true,
+      "detail": {
+        "tM2": 4.557103464103251,
+        "segmentLength": 6.329325595985721
+      }
+    },
+    {
+      "name": "叠放画面已写出 PNG",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "叠放展牌线性色对应合计透光 0.30",
+      "ok": true,
+      "detail": {
+        "rgb": [
+          0.290742,
+          0.256935,
+          0.196082
+        ]
+      }
+    },
+    {
+      "name": "M2 在灯后即离开灯段：链只剩 M1",
+      "ok": true,
+      "detail": [
+        {
+          "id": "背镜A",
+          "face": "front",
+          "transmission": 0.5,
+          "action": "attenuate"
+        }
+      ]
+    },
+    {
+      "name": "合计透光恢复为 M1 的 0.5（M3 仍因同距优先被忽略）",
+      "ok": true,
+      "detail": {
+        "total": 0.5
+      }
+    },
+    {
+      "name": "灯段遍历中已无 M2（交点超出灯段终点）",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "背镜A",
+          "同距镜C"
+        ]
+      }
+    },
+    {
+      "name": "depth0 画面中定位到展牌像素",
+      "ok": true,
+      "detail": {
+        "x": 176,
+        "y": 146
+      }
+    },
+    {
+      "name": "展牌亮度：depth0 点查与成图一致",
+      "ok": true,
+      "detail": {
+        "point": [
+          168,
+          159,
+          140
+        ],
+        "frame": [
+          168,
+          159,
+          140
+        ]
+      }
+    },
+    {
+      "name": "展牌为直射终点，depth0 与 depth4 亮度完全相同",
+      "ok": true,
+      "detail": {
+        "depth0": [
+          168,
+          159,
+          140
+        ],
+        "depth4": [
+          168,
+          159,
+          140
+        ]
+      }
+    },
+    {
+      "name": "展牌亮度数值符合该像素灯段报告（仅 M1 减光 T=0.5）",
+      "ok": true,
+      "detail": {
+        "rgb": [
+          168,
+          159,
+          140
+        ],
+        "linear": [
+          0.391658,
+          0.346117,
+          0.264142
+        ],
+        "transmission": 0.5,
+        "ndotl": 0.638542
+      }
+    },
+    {
+      "name": "depth0 画面中定位到 M1 背面余色像素",
+      "ok": true,
+      "detail": {
+        "x": 366,
+        "y": 58
+      }
+    },
+    {
+      "name": "背面余色：点查=成图=0.16 镜色显示值，且侧别为 back",
+      "ok": true,
+      "detail": {
+        "rgb": [
+          108,
+          110,
+          111
+        ],
+        "frame": [
+          108,
+          110,
+          111
+        ],
+        "expected": [
+          108,
+          110,
+          111
+        ],
+        "face": "back"
+      }
+    },
+    {
+      "name": "内置样景栅格计数保持基线",
+      "ok": true,
+      "detail": {
+        "sky": 934,
+        "surface": 4826,
+        "limit": 0,
+        "reflected": 844
+      }
+    },
+    {
+      "name": "depth0 计数保持基线（844 个上限余色像素）",
+      "ok": true,
+      "detail": {
+        "sky": 934,
+        "surface": 3982,
+        "limit": 844,
+        "reflected": 0
+      }
+    },
+    {
+      "name": "内置中心偏下点查 RGBA 保持 [194,104,56,255]",
+      "ok": true,
+      "detail": [
+        194,
+        104,
+        56,
+        255
+      ]
+    },
+    {
+      "name": "老镜归一化后无背面镀层",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "老镜从背面方向不产生命中（只从正面参与观察）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "老镜正面方向照常命中且 face=front",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "老镜背面观察射线落到天空（不接管光线）",
+      "ok": true,
+      "detail": "sky"
+    },
+    {
+      "name": "原来会挡灯的老镜在原灯段方向仍遮断直射光（环境底亮保留 0.2）",
+      "ok": true,
+      "detail": [
+        {
+          "id": "老镜",
+          "face": "back",
+          "transmission": 0,
+          "action": "block"
+        }
+      ]
+    },
+    {
+      "name": "schema 别名：transmission→正面 0.2，back.transmission→背面 0.4 且启用背镀",
+      "ok": true,
+      "detail": {
+        "front": 0.2,
+        "backCoating": true,
+        "back": 0.4
+      }
+    },
+    {
+      "name": "仅声明背面镀层、未设比例 → 两面透光比例均为 0（按不透光）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "越界透光比例被拒绝",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "summary": {
+    "total": 46,
+    "passed": 46,
+    "failed": 0
+  },
+  "matrix": {
+    "base": {
+      "panel": [
+        {
+          "id": "背镜A",
+          "face": "front",
+          "transmission": 0.5,
+          "action": "attenuate"
+        }
+      ],
+      "totalTransmission": 0.5,
+      "mirrorBackFace": "back",
+      "residualRGB": [
+        108,
+        110,
+        111
+      ]
+    },
+    "stacked": {
+      "chain": [
+        {
+          "id": "背镜A",
+          "face": "front",
+          "transmission": 0.5,
+          "action": "attenuate"
+        },
+        {
+          "id": "叠镀B",
+          "face": "front",
+          "transmission": 0.6,
+          "action": "attenuate"
+        }
+      ],
+      "totalTransmission": 0.3
+    },
+    "moved": {
+      "chain": [
+        {
+          "id": "背镜A",
+          "face": "front",
+          "transmission": 0.5,
+          "action": "attenuate"
+        }
+      ],
+      "totalTransmission": 0.5
+    }
+  },
+  "artifacts": [
+    "01-back-view-depth4.png",
+    "02-back-view-depth0.png",
+    "03-stacked-depth4.png",
+    "04-moved-depth0.png",
+    "05-moved-depth4.png",
+    "06-opaque-front-compare.png",
+    "backcoat-scene.json"
+  ]
+}
