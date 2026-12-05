@@ -13,6 +13,8 @@ npm start
 
 浏览器打开 `http://127.0.0.1:8080`。用 `PORT=8090 npm start` 修改端口。默认监听回环地址。在容器内服务时可显式设置 `BIND_HOST=0.0.0.0`。
 
-内置对向镜片、两只球体与格纹地板。导入场景接受 `sky`、`light` 和 `objects`。物件拥有唯一 `id` 和 `kind`。镜片和平板带 `center`、`normal`、`up`、`width`、`height`、`color`，镜片另带 `reflectance`，平板可带 `checker`。球体带 `center`、`radius`、`color`。颜色为线性 RGB。
+内置对向镜片、两只球体与格纹地板。导入场景接受 `sky`、`light` 和 `objects`。物件拥有唯一 `id` 和 `kind`。镜片和平板带 `center`、`normal`、`up`、`width`、`height`、`color`，镜片另带 `reflectance` 与可选 `emission`，平板可带 `checker`。球体带 `center`、`radius`、`color`。颜色为线性 RGB。`emission` 是三个 0 到 1 的线性自发光分量，缺省为零。
+
+界面中的「积光检查」开关开启后，光线沿途命中镜片产生的自发光计入像素，并按它之前经过的镜片原色与反射率衰减。对法线与场景轴平行的有界矩形镜，当当前反射上限内出现回到同一面同一点、同一入射方向、且沿途各面均为原求交规则最近面的重复状态时，按几何级数结算环上积光；每圈完全不衰减且有正贡献的通道标记为无有限亮度。滑移、被更近物体截断或预算不足时保留有限光路的实际积光与原终点。关闭该开关时结果与原有渲染完全一致。
 
 `npm run demo` 输出所有内置场景走过生产模块的结果。自动化测试延后。

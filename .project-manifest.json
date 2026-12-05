@@ -181,6 +181,61 @@
         "throughput",
         "color"
       ]
+    },
+    {
+      "id": "closure",
+      "name": "积光闭环检查",
+      "entry": "viewer/app.js",
+      "steps": [
+        "积光检查",
+        "镜面自发光计入像素并按环上衰减求有限亮度"
+      ],
+      "success": "同面同点同入射方向的最近面重复状态识别为闭环",
+      "failure": "滑移、截断或预算不足时按有限光路保留实际积光",
+      "verification": "npm run demo -- closure",
+      "module_ids": [
+        "loop",
+        "trace",
+        "nearest",
+        "reflect",
+        "material"
+      ]
+    },
+    {
+      "id": "accumulation",
+      "name": "积光级数与无有限亮度",
+      "entry": "viewer/app.js",
+      "steps": [
+        "积光检查",
+        "环上积光按几何级数收敛，不衰减通道标记无有限亮度"
+      ],
+      "success": "调高反射上限后非零结果保持稳定",
+      "failure": "每圈不衰减且有正贡献的通道不得给出有限值",
+      "verification": "npm run demo -- accumulation",
+      "module_ids": [
+        "loop",
+        "trace",
+        "throughput",
+        "color"
+      ]
+    },
+    {
+      "id": "loopStats",
+      "name": "闭环成图统计与点查",
+      "entry": "viewer/app.js",
+      "steps": [
+        "积光检查",
+        "区分有限闭环、无有限亮度闭环与普通终止"
+      ],
+      "success": "调整深度后点查与当前图一致",
+      "failure": "关闭积光检查时统计保持原有四键",
+      "verification": "npm run demo -- loopStats",
+      "module_ids": [
+        "render",
+        "inspect",
+        "trace",
+        "loop"
+      ]
     }
   ],
   "modules": [
@@ -215,6 +270,10 @@
     {
       "id": "inspect",
       "path": "optics/inspect.js"
+    },
+    {
+      "id": "loop",
+      "path": "optics/loop.js"
     },
     {
       "id": "material",
@@ -296,7 +355,10 @@
       "shading",
       "raster",
       "pixel",
-      "limit"
+      "limit",
+      "closure",
+      "accumulation",
+      "loopStats"
     ]
   }
 }

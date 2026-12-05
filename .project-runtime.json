@@ -46,6 +46,18 @@
     {
       "workflow_id": "limit",
       "command": "npm run demo -- limit"
+    },
+    {
+      "workflow_id": "closure",
+      "command": "npm run demo -- closure"
+    },
+    {
+      "workflow_id": "accumulation",
+      "command": "npm run demo -- accumulation"
+    },
+    {
+      "workflow_id": "loopStats",
+      "command": "npm run demo -- loopStats"
     }
   ]
 }

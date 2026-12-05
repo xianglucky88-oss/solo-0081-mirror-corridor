@@ -11,11 +11,15 @@ const get = id => document.getElementById(id);
 const canvas = get('frame'), form = get('camera');
 let scene = createScene(studio), screenshot, viewpoint;
 function redraw() {
-  const { camera, depth } = parameters(form);
-  screenshot = render(scene, camera, 276, 174, depth);
+  const { camera, depth, accumulate } = parameters(form);
+  screenshot = render(scene, camera, 276, 174, depth, accumulate);
   viewpoint = camera;
   paint(canvas, screenshot);
-  get('summary').textContent = `经镜面 ${screenshot.counts.reflected} 像素 · 到达上限 ${screenshot.counts.limit} 像素`;
+  const { counts } = screenshot;
+  const summary = accumulate
+    ? `经镜面 ${counts.reflected} 像素 · 有限闭环 ${counts.loop - counts.loopInfinite} · 无有限亮度闭环 ${counts.loopInfinite} · 普通终止 ${counts.sky + counts.surface + counts.limit}`
+    : `经镜面 ${counts.reflected} 像素 · 到达上限 ${counts.limit} 像素`;
+  get('summary').textContent = summary;
   get('path').textContent = '点选画面，查看该像素的光线。';
 }
 form.onchange = () => { if (form.reportValidity()) redraw(); };
