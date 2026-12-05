@@ -11,8 +11,8 @@ const get = id => document.getElementById(id);
 const canvas = get('frame'), form = get('camera');
 let scene = createScene(studio), screenshot, viewpoint;
 function redraw() {
-  const { camera, depth } = parameters(form);
-  screenshot = render(scene, camera, 276, 174, depth);
+  const { camera, depth, error } = parameters(form);
+  screenshot = render(scene, camera, 276, 174, depth, error);
   viewpoint = camera;
   paint(canvas, screenshot);
   get('summary').textContent = `经镜面 ${screenshot.counts.reflected} 像素 · 到达上限 ${screenshot.counts.limit} 像素`;

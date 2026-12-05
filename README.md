@@ -15,4 +15,6 @@ npm start
 
 内置对向镜片、两只球体与格纹地板。导入场景接受 `sky`、`light` 和 `objects`。物件拥有唯一 `id` 和 `kind`。镜片和平板带 `center`、`normal`、`up`、`width`、`height`、`color`，镜片另带 `reflectance`，平板可带 `checker`。球体带 `center`、`radius`、`color`。颜色为线性 RGB。
 
-`npm run demo` 输出所有内置场景走过生产模块的结果。自动化测试延后。
+`light` 为三元组时是原来的点灯；也可以换成矩形面灯：`{ "shape": "rect", "center", "normal", "up", "width", "height", "color" }`。灯面均匀发光、只向法线一侧照亮，不得与任何物件相交；墙面上每点按实际可见的灯面部分积分，含双方朝向余弦与距离平方衰减，板材与镜片实料正反两面都遮光。页面上的线性误差（默认 0.06）控制灯面积分精度，误差越小采样越细，预览与点选像素使用同一设置。
+
+`npm run demo` 输出所有内置场景走过生产模块的结果，其中 `penumbra` 用两片错开挡板、一块灯后挡板和反光镜核对面灯的全亮、全暗、窄半影与翻面结果。自动化测试延后。

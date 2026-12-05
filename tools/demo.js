@@ -3,3 +3,5 @@ const requested = process.argv[2];
 if (requested && !Object.hasOwn(scenarios, requested)) throw Error('未知的场景');
 const result = requested ? scenarios[requested]() : Object.fromEntries(Object.entries(scenarios).map(([name, run]) => [name, run()]));
 console.log(JSON.stringify(result, null, 2));
+const failed = requested ? result?.ok === false : Object.values(result).some(entry => entry?.ok === false);
+if (failed) process.exitCode = 1;
