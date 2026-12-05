@@ -181,9 +181,52 @@
         "throughput",
         "color"
       ]
+    },
+    {
+      "id": "corner-retro",
+      "name": "空心回归反射器",
+      "entry": "optics/corner-scene.js",
+      "steps": [
+        "斜置三角角腔导入",
+        "三次反射回归与提前离腔",
+        "内部同撞、预算不足与回程遮片核对"
+      ],
+      "success": "同一个带标记斜置器件通过五次路径核对，导入守卫保留旧场景，原场景仍可渲染",
+      "failure": "开口外视线入腔、擦边/同撞未归外壳、预算或出口续追错误、穿腔物件未拒绝",
+      "verification": "npm run verify:corner",
+      "module_ids": [
+        "corner",
+        "hit-corner",
+        "corner-guard",
+        "corner-scene",
+        "trace",
+        "nearest",
+        "project",
+        "path-view"
+      ]
     }
   ],
   "modules": [
+    {
+      "id": "corner",
+      "path": "optics/corner.js"
+    },
+    {
+      "id": "hit-corner",
+      "path": "optics/hit-corner.js"
+    },
+    {
+      "id": "corner-guard",
+      "path": "optics/corner-guard.js"
+    },
+    {
+      "id": "corner-scene",
+      "path": "optics/corner-scene.js"
+    },
+    {
+      "id": "project",
+      "path": "optics/project.js"
+    },
     {
       "id": "basis",
       "path": "optics/basis.js"
@@ -296,7 +339,8 @@
       "shading",
       "raster",
       "pixel",
-      "limit"
+      "limit",
+      "corner-retro"
     ]
   }
 }

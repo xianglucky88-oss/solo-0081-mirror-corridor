@@ -46,6 +46,10 @@
     {
       "workflow_id": "limit",
       "command": "npm run demo -- limit"
+    },
+    {
+      "workflow_id": "corner-retro",
+      "command": "npm run verify:corner"
     }
   ]
 }
