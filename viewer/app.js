@@ -1,4 +1,4 @@
-import { studio } from '../optics/demo.js';
+import { studio, projection } from '../optics/demo.js';
 import { createScene } from '../optics/scene.js';
 import { render } from '../optics/render.js';
 import { inspect } from '../optics/inspect.js';
@@ -33,5 +33,6 @@ get('import').onchange = async event => {
   event.target.value = '';
 };
 get('restore').onclick = () => { scene = createScene(studio); get('error').textContent = ''; form.reset(); redraw(); };
+get('projection').onclick = () => { scene = createScene(projection); get('error').textContent = ''; form.reset(); redraw(); };
 get('export').onclick = () => exportCanvas(canvas);
 redraw();
